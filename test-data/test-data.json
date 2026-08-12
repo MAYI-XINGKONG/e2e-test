@@ -1,0 +1,54 @@
+{
+  "testUsers": [
+    {
+      "nickName": "测试用户A",
+      "userName": "testuser_a",
+      "password": "Test@12345",
+      "phoneNumber": "13800138001",
+      "email": "testuser_a@example.com"
+    },
+    {
+      "nickName": "测试用户B",
+      "userName": "testuser_b",
+      "password": "Test@12345",
+      "phoneNumber": "13800138002",
+      "email": "testuser_b@example.com"
+    }
+  ],
+  "loginCredentials": {
+    "valid": {
+      "username": "admin",
+      "password": "admin123"
+    },
+    "invalid": {
+      "username": "invalid_user",
+      "password": "wrong_password"
+    }
+  },
+  "treeNodes": [
+    {
+      "treeName": "自动化测试节点1",
+      "deptId": "100",
+      "userId": "1"
+    },
+    {
+      "treeName": "自动化测试节点2",
+      "deptId": "100",
+      "userId": "1"
+    }
+  ],
+  "dateRanges": {
+    "today": {
+      "start": "2026-07-31 00:00:00",
+      "end": "2026-07-31 23:59:59"
+    },
+    "thisMonth": {
+      "start": "2026-07-01 00:00:00",
+      "end": "2026-07-31 23:59:59"
+    },
+    "lastMonth": {
+      "start": "2026-06-01 00:00:00",
+      "end": "2026-06-30 23:59:59"
+    }
+  }
+}

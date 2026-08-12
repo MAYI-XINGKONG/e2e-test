@@ -1,0 +1,9 @@
+node_modules/
+test-results/
+playwright-report/
+playwright/.auth/
+dist/
+.env.local
+*.mp4
+*.png
+*.zip

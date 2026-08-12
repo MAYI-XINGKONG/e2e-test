@@ -1,0 +1,40 @@
+{
+  "name": "ruoyi-vue-plus-e2e",
+  "version": "1.0.0",
+  "description": "RuoYi-Vue-Plus E2E 自动化测试 (Playwright Test + TypeScript)",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:chromium": "npx playwright test --project=chromium",
+    "test:firefox": "npx playwright test --project=firefox",
+    "test:webkit": "npx playwright test --project=webkit",
+    "test:headed": "npx playwright test --headed",
+    "test:debug": "npx playwright test --debug",
+    "test:ui": "npx playwright test --ui",
+    "test:login": "npx playwright test tests/login.spec.ts",
+    "test:user": "npx playwright test tests/user-management.spec.ts",
+    "test:tree": "npx playwright test tests/tree.spec.ts",
+    "test:datepicker": "npx playwright test tests/datepicker.spec.ts",
+    "test:upload": "npx playwright test tests/file-upload.spec.ts",
+    "report": "npx playwright show-report",
+    "install:browsers": "npx playwright install --with-deps chromium firefox webkit",
+    "codegen": "npx playwright codegen http://localhost:80 --target=typescript",
+    "codegen:login": "npx playwright codegen http://localhost:80/login --target=typescript",
+    "codegen:user": "npx playwright codegen http://localhost:80/system/user --target=typescript --load-storage=playwright/.auth/admin.json",
+    "codegen:dept": "npx playwright codegen http://localhost:80/system/dept --target=typescript --load-storage=playwright/.auth/admin.json",
+    "codegen:role": "npx playwright codegen http://localhost:80/system/role --target=typescript --load-storage=playwright/.auth/admin.json",
+    "codegen:tree": "npx playwright codegen http://localhost:80/demo/tree --target=typescript --load-storage=playwright/.auth/admin.json",
+    "codegen:oss": "npx playwright codegen http://localhost:80/system/oss --target=typescript --load-storage=playwright/.auth/admin.json",
+    "codegen:save-auth": "npx playwright codegen --save-storage=playwright/.auth/admin.json http://localhost:80/login"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/crypto-js": "^4.2.2",
+    "@types/node": "^26.1.2",
+    "dotenv": "^16.4.0",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "crypto-js": "^4.2.0",
+    "jsencrypt": "^3.5.4"
+  }
+}

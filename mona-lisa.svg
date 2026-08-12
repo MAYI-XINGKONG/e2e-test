@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#3a3528"/>
+      <stop offset="100%" stop-color="#1a1610"/>
+    </radialGradient>
+    <radialGradient id="face" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#e8c9a0"/>
+      <stop offset="60%" stop-color="#d4a870"/>
+      <stop offset="100%" stop-color="#b8864a"/>
+    </radialGradient>
+    <radialGradient id="chest" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#d4a870"/>
+      <stop offset="100%" stop-color="#8b6914"/>
+    </radialGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5a4a2a"/>
+      <stop offset="100%" stop-color="#2a2218"/>
+    </linearGradient>
+    <linearGradient id="veil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6b5b3a" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#3a3020" stop-opacity="0.3"/>
+    </linearGradient>
+    <linearGradient id="landscape" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a6b4a"/>
+      <stop offset="40%" stop-color="#3a5a3a"/>
+      <stop offset="100%" stop-color="#2a3a2a"/>
+    </linearGradient>
+    <filter id="sfumato">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <filter id="softBlur">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="gentleBlur">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background - dark sfumato -->
+  <rect width="400" height="600" fill="url(#bg)"/>
+
+  <!-- Landscape background (left & right pillars + distant scenery) -->
+  <!-- Left landscape -->
+  <path d="M0,280 Q60,250 100,270 Q120,260 140,280 Q130,320 80,340 Q40,330 0,320Z" fill="#3a5a3a" opacity="0.7" filter="url(#softBlur)"/>
+  <path d="M0,300 Q50,280 90,300 Q70,340 0,350Z" fill="#2a4a2a" opacity="0.5" filter="url(#softBlur)"/>
+
+  <!-- Right landscape -->
+  <path d="M260,270 Q300,250 340,260 Q380,255 400,270 L400,340 Q360,330 320,340 Q280,335 260,310Z" fill="#3a5a3a" opacity="0.7" filter="url(#softBlur)"/>
+  <path d="M280,290 Q340,275 400,290 L400,350 Q350,340 280,330Z" fill="#2a4a2a" opacity="0.5" filter="url(#softBlur)"/>
+
+  <!-- Distant water/path -->
+  <path d="M100,310 Q200,295 300,310 Q250,320 200,318 Q150,316 100,310Z" fill="#4a6a5a" opacity="0.4" filter="url(#softBlur)"/>
+
+  <!-- Body / Dress -->
+  <path d="M120,380 Q130,350 160,330 Q180,320 200,318 Q220,320 240,330 Q270,350 280,380 L320,600 L80,600Z" fill="url(#dress)" filter="url(#sfumato)"/>
+
+  <!-- Dress neckline detail -->
+  <path d="M165,335 Q180,345 200,348 Q220,345 235,335 Q225,330 200,328 Q175,330 165,335Z" fill="#6b5b3a" opacity="0.6"/>
+
+  <!-- Left arm/hand on armrest -->
+  <path d="M100,420 Q110,400 130,390 Q140,385 145,400 Q140,430 120,450 Q105,445 100,420Z" fill="url(#chest)" filter="url(#sfumato)"/>
+  <path d="M105,440 Q115,435 125,445 Q120,455 108,450Z" fill="#d4a870" filter="url(#gentleBlur)"/>
+
+  <!-- Right arm/hand resting on left hand -->
+  <path d="M250,390 Q270,380 290,390 Q300,400 295,420 Q280,440 260,445 Q245,440 240,420 Q238,400 250,390Z" fill="url(#chest)" filter="url(#sfumato)"/>
+  <path d="M255,430 Q270,425 280,435 Q275,445 260,442Z" fill="#d4a870" filter="url(#gentleBlur)"/>
+
+  <!-- Neck -->
+  <path d="M175,310 Q185,295 200,290 Q215,295 225,310 Q220,320 200,325 Q180,320 175,310Z" fill="#d4a870" filter="url(#sfumato)"/>
+
+  <!-- Face shape -->
+  <ellipse cx="200" cy="230" rx="58" ry="72" fill="url(#face)" filter="url(#sfumato)"/>
+
+  <!-- Jaw refinement -->
+  <path d="M150,260 Q160,300 200,310 Q240,300 250,260" fill="#d4a870" filter="url(#sfumato)" opacity="0.5"/>
+
+  <!-- Hair - left side -->
+  <path d="M140,180 Q135,200 132,230 Q128,260 135,285 Q140,295 150,290 Q145,260 142,230 Q140,200 145,180Z" fill="#4a3520" filter="url(#sfumato)"/>
+  <path d="M145,175 Q140,190 137,210 Q134,235 138,260 Q142,270 148,265 Q144,240 142,210 Q140,190 148,178Z" fill="#5a4530" filter="url(#sfumato)"/>
+
+  <!-- Hair - right side -->
+  <path d="M260,180 Q265,200 268,230 Q272,260 265,285 Q260,295 250,290 Q255,260 258,230 Q260,200 255,180Z" fill="#4a3520" filter="url(#sfumato)"/>
+  <path d="M255,175 Q260,190 263,210 Q266,235 262,260 Q258,270 252,265 Q256,240 258,210 Q260,190 252,178Z" fill="#5a4530" filter="url(#sfumato)"/>
+
+  <!-- Hair - top -->
+  <path d="M155,170 Q170,155 200,150 Q230,155 245,170 Q250,180 248,195 Q240,175 200,165 Q160,175 152,195 Q150,180 155,170Z" fill="#4a3520" filter="url(#sfumato)"/>
+
+  <!-- Veil/hair parting -->
+  <path d="M170,160 Q185,148 200,145 Q215,148 230,160 Q225,155 200,150 Q175,155 170,160Z" fill="url(#veil)"/>
+
+  <!-- Eyebrow - left -->
+  <path d="M165,210 Q175,205 190,208" stroke="#6b5030" stroke-width="1.5" fill="none" filter="url(#gentleBlur)"/>
+
+  <!-- Eyebrow - right -->
+  <path d="M210,208 Q225,205 235,210" stroke="#6b5030" stroke-width="1.5" fill="none" filter="url(#gentleBlur)"/>
+
+  <!-- Eye - left -->
+  <ellipse cx="180" cy="220" rx="14" ry="7" fill="#f5e8d0" filter="url(#gentleBlur)"/>
+  <ellipse cx="180" cy="220" rx="7" ry="6" fill="#4a3520"/>
+  <ellipse cx="180" cy="220" rx="3" ry="3" fill="#1a1008"/>
+  <ellipse cx="178" cy="218" rx="1.5" ry="1" fill="white" opacity="0.6"/>
+
+  <!-- Eye - right -->
+  <ellipse cx="220" cy="220" rx="14" ry="7" fill="#f5e8d0" filter="url(#gentleBlur)"/>
+  <ellipse cx="220" cy="220" rx="7" ry="6" fill="#4a3520"/>
+  <ellipse cx="220" cy="220" rx="3" ry="3" fill="#1a1008"/>
+  <ellipse cx="218" cy="218" rx="1.5" ry="1" fill="white" opacity="0.6"/>
+
+  <!-- Eyelids -->
+  <path d="M166,218 Q180,210 194,218" stroke="#8b7050" stroke-width="1" fill="none" filter="url(#gentleBlur)"/>
+  <path d="M206,218 Q220,210 234,218" stroke="#8b7050" stroke-width="1" fill="none" filter="url(#gentleBlur)"/>
+
+  <!-- Nose -->
+  <path d="M198,225 Q195,240 192,250 Q196,254 200,255 Q204,254 208,250 Q205,240 202,225" fill="none" stroke="#b8864a" stroke-width="1" filter="url(#gentleBlur)" opacity="0.7"/>
+  <path d="M194,252 Q198,256 200,256 Q202,256 206,252" fill="none" stroke="#a07838" stroke-width="0.8" filter="url(#gentleBlur)" opacity="0.5"/>
+
+  <!-- The famous enigmatic smile -->
+  <path d="M178,268 Q185,265 195,267 Q200,268 205,267 Q215,265 222,268" fill="none" stroke="#8b6040" stroke-width="1.2" filter="url(#gentleBlur)" opacity="0.8"/>
+  <path d="M180,270 Q190,274 200,275 Q210,274 220,270" fill="none" stroke="#8b6040" stroke-width="0.8" filter="url(#gentleBlur)" opacity="0.5"/>
+  <!-- Upper lip shadow -->
+  <path d="M182,266 Q192,262 200,263 Q208,262 218,266" fill="#a07838" opacity="0.2" filter="url(#sfumato)"/>
+  <!-- Lower lip highlight -->
+  <path d="M185,272 Q195,277 200,278 Q205,277 215,272" fill="#d4a870" opacity="0.3" filter="url(#sfumato)"/>
+
+  <!-- Chin dimple hint -->
+  <path d="M195,295 Q200,298 205,295" fill="none" stroke="#b8864a" stroke-width="0.5" filter="url(#sfumato)" opacity="0.4"/>
+
+  <!-- Cheek blush - left -->
+  <ellipse cx="168" cy="250" rx="15" ry="10" fill="#c49060" opacity="0.15" filter="url(#softBlur)"/>
+
+  <!-- Cheek blush - right -->
+  <ellipse cx="232" cy="250" rx="15" ry="10" fill="#c49060" opacity="0.15" filter="url(#softBlur)"/>
+
+  <!-- Subtle face shadow - left -->
+  <path d="M145,220 Q150,250 155,280 Q160,290 165,285 Q158,260 152,230Z" fill="#8b6914" opacity="0.15" filter="url(#softBlur)"/>
+
+  <!-- Subtle face shadow - right -->
+  <path d="M255,220 Q250,250 245,280 Q240,290 235,285 Q242,260 248,230Z" fill="#8b6914" opacity="0.15" filter="url(#softBlur)"/>
+
+  <!-- Column/balustrade base hints -->
+  <rect x="70" y="380" width="12" height="220" fill="#2a2218" opacity="0.4" filter="url(#sfumato)"/>
+  <rect x="318" y="380" width="12" height="220" fill="#2a2218" opacity="0.4" filter="url(#sfumato)"/>
+
+  <!-- Frame border -->
+  <rect x="2" y="2" width="396" height="596" fill="none" stroke="#8b7355" stroke-width="3" opacity="0.3"/>
+</svg>
