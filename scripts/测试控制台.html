@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RuoYi E2E 测试控制台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn {
+            display: block;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .btn-info:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .btn-browser {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .browser-icon {
+            font-size: 1.2rem;
+        }
+
+        .section-title {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .note {
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 40px;
+            color: white;
+        }
+
+        .note h3 {
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+
+        .note ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .note li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .note li::before {
+            content: "•";
+            position: absolute;
+            left: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> RuoYi E2E 测试控制台</h1>
+        <p class="subtitle">可视化自动化测试平台 — 无需编写代码，一键运行测试</p>
+
+        <!-- 推荐方式 -->
+        <h2 class="section-title"> 推荐：Playwright UI 模式</h2>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon"> </div>
+                <h2>Playwright 测试界面</h2>
+                <p>打开可视化测试界面，可以浏览所有测试用例、选择运行单个或全部用例、实时观看浏览器操作过程、查看每一步的截图和状态。</p>
+                <div class="btn-group">
+                    <a href="playwright-ui://launch" class="btn btn-primary" onclick="copyCommand(this, 'npx playwright test --ui')">启动 Playwright UI</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"> </div>
+                <h2>查看测试报告</h2>
+                <p>查看最近一次测试的详细报告，包括通过/失败的用例统计、执行时间、错误详情和截图。</p>
+                <div class="btn-group">
+                    <a href="show-report://launch" class="btn btn-info" onclick="copyCommand(this, 'npx playwright show-report')">打开测试报告</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 快速运行 -->
+        <h2 class="section-title">⚡ 快速运行（有浏览器窗口）</h2>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon"> </div>
+                <h2>三浏览器并行测试</h2>
+                <p>同时使用 Chrome、Firefox、Safari 运行全部测试用例，可以看到三个浏览器窗口依次执行操作。</p>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-success" onclick="copyCommand(this, 'npx playwright test --headed')">运行全部浏览器测试</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"> </div>
+                <h2>单浏览器测试</h2>
+                <p>选择一个浏览器运行全部测试，适合快速验证特定浏览器的兼容性。</p>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary btn-browser" onclick="copyCommand(this, 'npx playwright test --project=chromium --headed')">
+                        <span class="browser-icon"> </span> Chrome 运行全部测试
+                    </a>
+                    <a href="#" class="btn btn-warning btn-browser" onclick="copyCommand(this, 'npx playwright test --project=firefox --headed')">
+                        <span class="browser-icon"> </span> Firefox 运行全部测试
+                    </a>
+                    <a href="#" class="btn btn-info btn-browser" onclick="copyCommand(this, 'npx playwright test --project=webkit --headed')">
+                        <span class="browser-icon"> </span> Safari 运行全部测试
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 单独用例 -->
+        <h2 class="section-title">  单独运行某个模块</h2>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon"> </div>
+                <h2>登录功能测试</h2>
+                <p>测试登录页面加载、表单校验、错误密码提示、成功登录流程。</p>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary" onclick="copyCommand(this, 'npx playwright test --headed tests/login.spec.ts')">运行登录测试</a>
+                    <a href="#" class="btn btn-info" onclick="copyCommand(this, 'npx playwright test --ui tests/login.spec.ts')">UI 模式运行</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"> </div>
+                <h2>用户管理测试</h2>
+                <p>测试用户搜索、重置、新增、部门树、状态切换、日期范围、分页功能。</p>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary" onclick="copyCommand(this, 'npx playwright test --headed tests/user-management.spec.ts')">运行用户管理测试</a>
+                    <a href="#" class="btn btn-info" onclick="copyCommand(this, 'npx playwright test --ui tests/user-management.spec.ts')">UI 模式运行</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"> </div>
+                <h2>树形结构测试</h2>
+                <p>测试树形表格展示、展开折叠、新增节点、el-tree-select 组件。</p>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary" onclick="copyCommand(this, 'npx playwright test --headed tests/tree.spec.ts')">运行树形结构测试</a>
+                    <a href="#" class="btn btn-info" onclick="copyCommand(this, 'npx playwright test --ui tests/tree.spec.ts')">UI 模式运行</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"> </div>
+                <h2>日期选择器测试</h2>
+                <p>测试日期面板、范围选择、快捷选项、格式校验、数据联动。</p>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary" onclick="copyCommand(this, 'npx playwright test --headed tests/datepicker.spec.ts')">运行日期选择器测试</a>
+                    <a href="#" class="btn btn-info" onclick="copyCommand(this, 'npx playwright test --ui tests/datepicker.spec.ts')">UI 模式运行</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"> </div>
+                <h2>文件上传测试</h2>
+                <p>测试文本上传、图片上传、拖拽区域、搜索、预览开关功能。</p>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary" onclick="copyCommand(this, 'npx playwright test --headed tests/file-upload.spec.ts')">运行文件上传测试</a>
+                    <a href="#" class="btn btn-info" onclick="copyCommand(this, 'npx playwright test --ui tests/file-upload.spec.ts')">UI 模式运行</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 使用说明 -->
+        <div class="note">
+            <h3>  使用说明</h3>
+            <ul>
+                <li><strong>Playwright UI 模式</strong>（推荐）：最直观的方式，可以在界面中选择用例、查看执行过程、回放截图</li>
+                <li><strong>有浏览器窗口模式</strong>：直接看到浏览器自动化操作过程，适合演示和验证</li>
+                <li><strong>测试报告</strong>：每次测试完成后自动生成，包含详细的通过/失败信息</li>
+                <li><strong>前提条件</strong>：需要先启动前端（plus-ui）和后端（RuoYi-Vue-Plus）服务</li>
+                <li><strong>快捷脚本</strong>：<code>scripts/</code> 目录下有可双击运行的 .bat 脚本</li>
+            </ul>
+        </div>
+
+        <!-- 快捷脚本下载 -->
+        <h2 class="section-title">  快捷启动脚本（双击运行）</h2>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon"> </div>
+                <h2>Windows 批处理脚本</h2>
+                <p>在 <code>scripts/</code> 目录下，双击即可运行，无需输入命令：</p>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary" onclick="copyCommand(this, 'scripts/启动可视化测试.bat')">  启动可视化测试.bat</a>
+                    <a href="#" class="btn btn-success" onclick="copyCommand(this, 'scripts/一键运行全部测试.bat')">⚡ 一键运行全部测试.bat</a>
+                    <a href="#" class="btn btn-info" onclick="copyCommand(this, 'scripts/查看测试报告.bat')">  查看测试报告.bat</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>RuoYi-Vue-Plus E2E 自动化测试 · 基于 Playwright Test + TypeScript</p>
+        </div>
+    </div>
+
+    <!-- 复制命令提示 -->
+    <div id="toast" style="
+        display: none;
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #333;
+        color: white;
+        padding: 16px 32px;
+        border-radius: 8px;
+        font-size: 1rem;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        z-index: 1000;
+    "></div>
+
+    <script>
+        function copyCommand(btn, command) {
+            event.preventDefault();
+
+            // 复制到剪贴板
+            navigator.clipboard.writeText(command).then(() => {
+                showToast('✅ 命令已复制到剪贴板！在终端中粘贴运行：\n' + command);
+            }).catch(() => {
+                // 如果剪贴板 API 不可用，显示命令让用户手动复制
+                showToast('  请在终端中运行：' + command);
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            toast.style.whiteSpace = 'pre-wrap';
+
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
