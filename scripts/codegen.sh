@@ -14,9 +14,14 @@ PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
 cd "$PROJECT_DIR"
 
-# 加载环境变量
+# 加载环境变量 (兼容 Windows CRLF 换行)
 if [ -f .env ]; then
-  export $(grep -v '^#' .env | xargs)
+  while IFS='=' read -r key value; do
+    key="$(echo "$key" | tr -d '[:space:]')"
+    value="$(echo "$value" | tr -d '[:space:]')"
+    [[ -z "$key" || "$key" == \#* ]] && continue
+    export "$key=$value"
+  done < .env
 fi
 
 BASE_URL="${BASE_URL:-http://localhost:80}"
@@ -74,16 +79,12 @@ done
 # 构建目标 URL
 TARGET_URL="${BASE_URL}${TARGET_PATH}"
 
-# 构建 codegen 参数
-CODEGEN_ARGS=(
-  "codegen"
-  "$TARGET_URL"
-  "--target=typescript"
-)
+# 构建 codegen 命令 (字符串拼接，兼容 Windows Git Bash)
+CMD="npx playwright codegen $TARGET_URL --target=typescript"
 
 # 添加 storageState (已登录状态)
 if [ "$USE_AUTH" = true ] && [ -f "$AUTH_FILE" ]; then
-  CODEGEN_ARGS+=("--load-storage=$AUTH_FILE")
+  CMD="$CMD --load-storage=$AUTH_FILE"
   echo "[Codegen] 使用登录缓存: $AUTH_FILE"
 else
   echo "[Codegen] 无登录缓存，将录制未登录状态"
@@ -92,7 +93,7 @@ fi
 # 输出文件
 if [ -n "$OUTPUT_NAME" ]; then
   OUTPUT_FILE="tests/${OUTPUT_NAME}.spec.ts"
-  CODEGEN_ARGS+=("--output=$OUTPUT_FILE")
+  CMD="$CMD --output=$OUTPUT_FILE"
   echo "[Codegen] 输出文件: $OUTPUT_FILE"
 fi
 
@@ -109,4 +110,4 @@ echo "============================================"
 echo ""
 
 # 启动 codegen
-npx playwright "${CODEGEN_ARGS[@]}"
+eval $CMD
